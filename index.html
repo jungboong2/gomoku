@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>네온 오목 아레나 (Neon Omok Arena)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background">
+        <!-- 배경 광원 효과용 장식 요소 -->
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+        
+        <div class="container">
+            <!-- 1. INTRO SCREEN -->
+            <section id="intro-screen" class="screen active">
+                <div class="intro-card glass-panel">
+                    <div class="logo-area">
+                        <div class="logo-icon">
+                            <span class="stone black-glow"></span>
+                            <span class="stone white-glow"></span>
+                        </div>
+                        <h1 class="logo-title">NEON<span>OMOK</span></h1>
+                        <p class="logo-subtitle">Cybernetic Board Game</p>
+                    </div>
+                    
+                    <div class="game-rules glass-panel-inner">
+                        <h3><i class="fa-solid fa-circle-info"></i> 게임 규칙</h3>
+                        <ul>
+                            <li><span class="bullet cyan"></span>10x10 격자 보드에서 대결이 진행됩니다.</li>
+                            <li><span class="bullet cyan"></span>플레이어(흑돌)와 AI 컴퓨터(백돌)가 번갈아 둡니다.</li>
+                            <li><span class="bullet pink"></span>가로, 세로, 혹은 대각선으로 <strong>5개</strong>의 돌을 먼저 연결하면 승리합니다!</li>
+                            <li><span class="bullet pink"></span>AI는 방어와 공격 점수를 계산하여 똑똑하게 대응합니다.</li>
+                        </ul>
+                    </div>
+
+                    <button id="start-btn" class="btn btn-primary btn-glow">
+                        <i class="fa-solid fa-play"></i> 게임 시작
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. GAME SCREEN -->
+            <section id="game-screen" class="screen">
+                <div class="game-layout">
+                    <!-- 게임 정보 영역 -->
+                    <div class="game-header glass-panel">
+                        <div class="status-panel">
+                            <div class="player-indicator player-user active" id="indicator-user">
+                                <div class="player-avatar">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div class="player-info">
+                                    <span class="player-name">USER</span>
+                                    <span class="player-stone stone-user"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="vs-divider">VS</div>
+                            
+                            <div class="player-indicator player-cpu" id="indicator-cpu">
+                                <div class="player-info">
+                                    <span class="player-name">CPU AI</span>
+                                    <span class="player-stone stone-cpu"></span>
+                                </div>
+                                <div class="player-avatar">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-stats">
+                            <div class="stat-box">
+                                <span class="stat-label">턴수</span>
+                                <span id="turn-count" class="stat-value">1</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">진행 시간</span>
+                                <span id="game-timer" class="stat-value">00:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 바둑판 보드 영역 -->
+                    <div class="board-container glass-panel">
+                        <div id="board" class="board-grid">
+                            <!-- JS를 통해 10x10 격자가 여기에 생성됩니다 -->
+                        </div>
+                    </div>
+
+                    <!-- 컨트롤 버튼 영역 -->
+                    <div class="game-controls">
+                        <button id="resign-btn" class="btn btn-secondary">
+                            <i class="fa-solid fa-flag"></i> 기권하기
+                        </button>
+                        <button id="reset-btn" class="btn btn-secondary">
+                            <i class="fa-solid fa-rotate-left"></i> 다시 시작
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. RESULT SCREEN -->
+            <section id="result-screen" class="screen">
+                <div class="result-card glass-panel">
+                    <div class="result-icon-container" id="result-icon-box">
+                        <!-- 승패에 따라 동적으로 아이콘 변경 (Trophy 또는 Robot) -->
+                        <i class="fa-solid fa-trophy result-icon trophy-glow" id="result-icon"></i>
+                    </div>
+                    
+                    <h2 class="result-title" id="result-title">YOU WIN!</h2>
+                    <p class="result-subtitle" id="result-message">AI 컴퓨터를 상대로 승리하였습니다.</p>
+                    
+                    <div class="result-stats glass-panel-inner">
+                        <div class="res-stat-row">
+                            <span>총 소요 시간</span>
+                            <strong id="res-time">01:23</strong>
+                        </div>
+                        <div class="res-stat-row">
+                            <span>총 진행 턴</span>
+                            <strong id="res-turns">18 턴</strong>
+                        </div>
+                        <div class="res-stat-row">
+                            <span>승리 돌 종류</span>
+                            <strong id="res-stone-type">흑돌 (Player)</strong>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="restart-btn" class="btn btn-primary btn-glow">
+                            <i class="fa-solid fa-arrow-rotate-right"></i> 다시 하기
+                        </button>
+                        <button id="home-btn" class="btn btn-secondary">
+                            <i class="fa-solid fa-house"></i> 메인으로
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>

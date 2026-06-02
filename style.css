@@ -1,0 +1,853 @@
+/* ==========================================================================
+   Neon Omok Arena - CSS Stylesheet
+   ========================================================================== */
+
+/* 1. Global Reset & Variables */
+:root {
+    --bg-dark: #0a0b10;
+    --bg-darker: #050608;
+    --panel-bg: rgba(20, 24, 35, 0.6);
+    --panel-bg-inner: rgba(10, 12, 18, 0.4);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-color-glow: rgba(0, 243, 255, 0.2);
+    
+    /* Colors */
+    --color-cyan: #00f3ff;
+    --color-pink: #ff007f;
+    --color-white: #ffffff;
+    --color-black: #0c0e12;
+    --color-gray: #8f9cae;
+    
+    /* Glows */
+    --glow-cyan: 0 0 10px rgba(0, 243, 255, 0.6), 0 0 20px rgba(0, 243, 255, 0.3);
+    --glow-pink: 0 0 10px rgba(ff, 0, 127, 0.6), 0 0 20px rgba(ff, 0, 127, 0.3);
+    --glow-panel: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #e2e8f0;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. Background Decorative Glows */
+.app-background {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 50%, #151828 0%, var(--bg-darker) 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glow-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+    z-index: 1;
+}
+
+.glow-1 {
+    width: 400px;
+    height: 400px;
+    background-color: var(--color-cyan);
+    top: -100px;
+    left: -100px;
+}
+
+.glow-2 {
+    width: 500px;
+    height: 500px;
+    background-color: var(--color-pink);
+    bottom: -150px;
+    right: -150px;
+}
+
+/* Container */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3. Common UI Elements */
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: var(--glow-panel);
+}
+
+.glass-panel-inner {
+    background: var(--panel-bg-inner);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: white;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00d2ff 0%, #0072ff 100%);
+    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6), 0 0 15px rgba(0, 210, 255, 0.3);
+}
+
+.btn-glow:hover {
+    animation: buttonPulse 1.5s infinite alternate;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-gray);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* Screens System */
+.screen {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* 4. Intro Screen Styles */
+#intro-screen {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.intro-card {
+    padding: 40px 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    position: relative;
+    width: 80px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.logo-icon .stone {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.logo-icon .stone.black-glow {
+    background: radial-gradient(circle at 30% 30%, #3a4454 0%, #0d1117 80%);
+    border: 2px solid var(--color-cyan);
+    box-shadow: var(--glow-cyan);
+    left: 10px;
+    top: 5px;
+    z-index: 2;
+}
+
+.logo-icon .stone.white-glow {
+    background: radial-gradient(circle at 30% 30%, #ffffff 0%, #c5cbd3 80%);
+    border: 2px solid var(--color-pink);
+    box-shadow: var(--glow-pink);
+    right: 10px;
+    top: 5px;
+    z-index: 1;
+}
+
+.logo-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #ffffff, #8294ad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-title span {
+    background: linear-gradient(to right, var(--color-cyan), #0072ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+}
+
+.logo-subtitle {
+    color: var(--color-cyan);
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: -5px;
+}
+
+.game-rules {
+    padding: 20px;
+    text-align: left;
+}
+
+.game-rules h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.game-rules ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-rules li {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #a0aec0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.bullet.cyan {
+    background-color: var(--color-cyan);
+    box-shadow: 0 0 6px var(--color-cyan);
+}
+
+.bullet.pink {
+    background-color: var(--color-pink);
+    box-shadow: 0 0 6px var(--color-pink);
+}
+
+#start-btn {
+    width: 100%;
+}
+
+/* 5. Game Screen Styles */
+.game-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Game Header */
+.game-header {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.player-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.player-indicator.player-user {
+    justify-content: flex-start;
+}
+
+.player-indicator.player-cpu {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.player-indicator.active {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.player-indicator.player-user.active {
+    border-color: rgba(0, 243, 255, 0.25);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.1) inset;
+}
+
+.player-indicator.player-cpu.active {
+    border-color: rgba(255, 0, 127, 0.25);
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.1) inset;
+}
+
+.player-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--color-gray);
+    transition: all 0.3s ease;
+}
+
+.player-user.active .player-avatar {
+    color: var(--color-cyan);
+    text-shadow: var(--glow-cyan);
+    background: rgba(0, 243, 255, 0.1);
+}
+
+.player-cpu.active .player-avatar {
+    color: var(--color-pink);
+    text-shadow: var(--glow-pink);
+    background: rgba(255, 0, 127, 0.1);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-cpu .player-info {
+    flex-direction: row-reverse;
+}
+
+.player-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--color-gray);
+    transition: color 0.3s ease;
+}
+
+.active .player-name {
+    color: white;
+}
+
+.player-stone {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.stone-user {
+    background: var(--color-cyan);
+    box-shadow: 0 0 6px var(--color-cyan);
+}
+
+.stone-cpu {
+    background: var(--color-pink);
+    box-shadow: 0 0 6px var(--color-pink);
+}
+
+.vs-divider {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.15);
+    letter-spacing: 1px;
+}
+
+/* Stats */
+.game-stats {
+    display: flex;
+    gap: 15px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding-left: 15px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.stat-label {
+    font-size: 0.65rem;
+    color: var(--color-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: white;
+}
+
+/* Board Container */
+.board-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.board-grid {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(7, 9, 15, 0.8);
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Grid Cell representation of Gomoku board intersection */
+.board-cell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Drawing grid lines */
+.board-cell::before,
+.board-cell::after {
+    content: '';
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    transition: background-color 0.2s ease;
+}
+
+/* Horizontal line */
+.board-cell::before {
+    width: 100%;
+    height: 1px;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Vertical line */
+.board-cell::after {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+}
+
+/* Adjust grid lines for border cells to make it look like a traditional board */
+/* Left border cells: horizontal line starts from center */
+.board-cell[data-col="0"]::before {
+    width: 50%;
+    left: 50%;
+}
+/* Right border cells: horizontal line ends at center */
+.board-cell[data-col="9"]::before {
+    width: 50%;
+    left: 0;
+}
+/* Top border cells: vertical line starts from center */
+.board-cell[data-row="0"]::after {
+    height: 50%;
+    top: 50%;
+}
+/* Bottom border cells: vertical line ends at center */
+.board-cell[data-row="9"]::after {
+    height: 50%;
+    top: 0;
+}
+
+/* Star Points (화점) - 10x10 보드에서 (2,2), (2,7), (7,2), (7,7) 에 둥근 점 배치 */
+.board-cell.star-point::after {
+    /* 기존 세로선은 유지하고 화점을 그리기 위해 가상 요소를 겹치지 않게 별도 구현 */
+}
+.board-cell.star-point::before {
+    /* 가로선 유지 */
+}
+
+/* Star point dot element inside cell */
+.board-cell .star-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Cell hover lighting effect */
+.board-cell:hover::before,
+.board-cell:hover::after {
+    background-color: rgba(0, 243, 255, 0.25);
+}
+
+/* Gomoku Stones (오목돌) */
+.stone-element {
+    position: absolute;
+    width: 82%;
+    height: 82%;
+    border-radius: 50%;
+    z-index: 5;
+    pointer-events: none;
+    transform: scale(0);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Player Stone (Black / Cyan Neon) */
+.stone-element.black {
+    background: radial-gradient(circle at 35% 35%, #2a3445 0%, #080a0f 80%);
+    border: 2px solid var(--color-cyan);
+    box-shadow: var(--glow-cyan), inset 0 2px 5px rgba(255, 255, 255, 0.2);
+}
+
+/* CPU Stone (White / Pink Neon) */
+.stone-element.white {
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #c0c8d6 85%);
+    border: 2px solid var(--color-pink);
+    box-shadow: var(--glow-pink), inset 0 2px 5px rgba(255, 255, 255, 0.8), inset -2px -2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Hover Preview Stone */
+.board-cell.preview-black::before {
+    /* 오버할 때 미리보기 */
+}
+
+.board-cell .stone-preview {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.board-cell:hover:not(.has-stone) .stone-preview {
+    opacity: 0.35;
+}
+
+.board-cell .stone-preview.black {
+    border: 2px dashed var(--color-cyan);
+    box-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+}
+
+/* Winning stone effect (5 연결 시) */
+.stone-element.winning {
+    animation: winPulse 1.2s infinite alternate;
+}
+
+/* Winning Line Overlay SVG */
+#winning-line-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.win-path {
+    stroke: var(--color-cyan);
+    stroke-width: 6;
+    stroke-linecap: round;
+    fill: none;
+    filter: drop-shadow(0 0 8px var(--color-cyan));
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.win-path.cpu-win {
+    stroke: var(--color-pink);
+    filter: drop-shadow(0 0 8px var(--color-pink));
+}
+
+/* Controls block */
+.game-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.game-controls .btn {
+    flex: 1;
+}
+
+/* 6. Result Screen Styles */
+#result-screen {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.result-card {
+    padding: 40px 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.result-icon-container {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 5px;
+}
+
+.result-icon {
+    font-size: 2.8rem;
+}
+
+.trophy-glow {
+    color: #ffd700;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+.robot-glow {
+    color: var(--color-pink);
+    filter: drop-shadow(0 0 15px rgba(255, 0, 127, 0.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+.result-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.result-title.win {
+    background: linear-gradient(to right, #00f3ff, #0072ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.result-title.lose {
+    background: linear-gradient(to right, #ff007f, #ff0055);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.result-subtitle {
+    color: var(--color-gray);
+    font-size: 0.95rem;
+    margin-top: -15px;
+}
+
+.result-stats {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.res-stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.res-stat-row span {
+    color: var(--color-gray);
+}
+
+.res-stat-row strong {
+    color: white;
+}
+
+.result-actions {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.result-actions .btn {
+    flex: 1;
+}
+
+/* 7. Keyframe Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+    }
+    70% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes buttonPulse {
+    0% {
+        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+    }
+    100% {
+        box-shadow: 0 4px 25px rgba(0, 243, 255, 0.8), 0 0 10px rgba(0, 114, 255, 0.4);
+    }
+}
+
+@keyframes winPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+    }
+    100% {
+        transform: scale(1.08);
+        box-shadow: 0 0 25px rgba(0, 243, 255, 0.9), 0 0 15px rgba(0, 243, 255, 0.6) inset;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* 8. Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .intro-card, .result-card {
+        padding: 25px 20px;
+        gap: 20px;
+    }
+    
+    .logo-title {
+        font-size: 2.2rem;
+    }
+    
+    .game-header {
+        padding: 10px 15px;
+    }
+    
+    .player-name {
+        font-size: 0.75rem;
+    }
+    
+    .player-avatar {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .board-container {
+        padding: 8px;
+    }
+    
+    .result-title {
+        font-size: 1.8rem;
+    }
+}
